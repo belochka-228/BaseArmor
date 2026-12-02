@@ -1,0 +1,51 @@
+﻿<Window x:Class="BaseArmor.Pages.ReviewsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BaseArmor.Pages"
+        mc:Ignorable="d"
+        Title="ReviewsWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="txtHeader" Style="{StaticResource HeaderText}" FontSize="18"/>
+
+        <ListBox x:Name="LstReviews" Grid.Row="1" Margin="0,10" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}" Margin="0,4" Padding="10">
+                        <StackPanel>
+                            <TextBlock FontWeight="Bold" Text="{Binding UserName}"/>
+                            <TextBlock Text="{Binding RatingText}" Foreground="#0198AF" FontSize="16"/>
+                            <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,4"/>
+                            <TextBlock Text="{Binding CreatedText}" FontSize="11" Foreground="Gray"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel x:Name="PnlAdd" Grid.Row="2" Visibility="Collapsed" Margin="0,10">
+            <TextBlock Text="Ваш отзыв" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="CmbRating" SelectedIndex="0" Margin="0,3,0,10">
+                <ComboBoxItem Content="5 — Отлично"/>
+                <ComboBoxItem Content="4 — Хорошо"/>
+                <ComboBoxItem Content="3 — Нормально"/>
+                <ComboBoxItem Content="2 — Плохо"/>
+                <ComboBoxItem Content="1 — Ужасно"/>
+            </ComboBox>
+            <TextBox x:Name="TxtComment" Height="80" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                     VerticalContentAlignment="Top"/>
+            <Button Content="Отправить отзыв" Click="BtnSendReview_Click" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <Button Grid.Row="3" Content="Закрыть" Click="BtnClose_Click" HorizontalAlignment="Right"/>
+    </Grid>
+</Window>

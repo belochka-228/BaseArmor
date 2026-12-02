@@ -84,12 +84,6 @@ namespace BaseArmor.Pages
 
             if (booking == null) return;
 
-            if (booking.status_id == 3 || booking.status_id == 4)
-            {
-                MessageBox.Show("Эту бронь нельзя отменить.");
-                return;
-            }
-
             if (MessageBox.Show("Отменить бронь?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
                 var dbBooking = Core.Context.Booking.FirstOrDefault(b => b.id == booking.id);
@@ -135,8 +129,8 @@ namespace BaseArmor.Pages
             var end = start.AddMinutes(120);
 
             var allBooking = Core.Context.Booking.Where(b => b.status_id == 1 || b.status_id == 2).ToList();
-            var busyTableIds = allBooking.Where(b => b.start_datatime <= end && b.start_datatime.AddMinutes(b.duration_minutes) >= start).Select(b => b.table_id).ToList();
-            var table = Core.Context.DiningTable.Where(t => t.is_active == true).Where(t => !busyTableIds.Contains(t.id))
+            var busyTableIds = allBooking.Where(b => b.start_datatime < end && b.end_datatime > start).Select(b => b.table_id)
+                .ToList(); var table = Core.Context.DiningTable.Where(t => t.is_active == true).Where(t => !busyTableIds.Contains(t.id))
                 .Where(t => t.TypeTable.count_sit == w.guests_count).Where(t => t.hall_id == w.hall_id).FirstOrDefault();
 
             return table != null;
@@ -154,7 +148,7 @@ namespace BaseArmor.Pages
 
             var allBooking = Core.Context.Booking.Where(b => b.status_id == 1 || b.status_id == 2).ToList();
 
-            var busyTableIds = allBooking.Where(b => b.start_datatime <= end && b.start_datatime.AddMinutes(b.duration_minutes) >= start).Select(b => b.table_id).ToList();
+            var busyTableIds = allBooking.Where(b => b.start_datatime < end && b.end_datatime > start).Select(b => b.table_id).ToList();
 
             var table = Core.Context.DiningTable.Where(t => t.is_active == true).Where(t => !busyTableIds.Contains(t.id)).Where(t => t.TypeTable.count_sit == waitlist.guests_count)
                 .Where(t => t.hall_id == hallId).FirstOrDefault();
@@ -170,7 +164,7 @@ namespace BaseArmor.Pages
                 user_id = UserData.CurrentUser.id,
                 table_id = table.id,
                 start_datatime = start,
-                duration_minutes = 120,
+                end_datatime = end,
                 guests_count = waitlist.guests_count,
                 status_id = 1
             };

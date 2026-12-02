@@ -19,6 +19,7 @@ namespace BaseArmor
         {
             this.Halls = new HashSet<Halls>();
             this.Waitlist = new HashSet<Waitlist>();
+            this.Reviews = new HashSet<Reviews>();
         }
     
         public int id { get; set; }
@@ -33,5 +34,7 @@ namespace BaseArmor
         public virtual ICollection<Halls> Halls { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Waitlist> Waitlist { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Reviews> Reviews { get; set; }
     }
 }

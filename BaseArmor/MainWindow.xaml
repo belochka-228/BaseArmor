@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BaseArmor"
         mc:Ignorable="d"
         Closing="Window_Closing"
-        Background ="{DynamicResource PlaceholderBrush}"
+        Background="{StaticResource BackgroundBrush}"
         Title="Система онлайн-бронирования столиков 'Котики вперед'" >
     <Grid>
         <Grid.RowDefinitions>

@@ -41,11 +41,12 @@
                                 <Image Source="{Binding photo_url}" Stretch="UniformToFill" Height="200"/>
                                 <TextBlock Text=""/>
                                 <TextBlock Text="{Binding address}"/>
-                                <TextBlock Text="{Binding rating, StringFormat= Рейтинг: {0}}"/>
+                                <TextBlock Text="{Binding rating, StringFormat={}{0:0.0}}"/>
                                 <TextBlock Text="{Binding average_check, StringFormat= Средний чек: {0}}"/>
                                 <TextBlock Text="{Binding description}" TextWrapping="Wrap"/>
 
                                 <Button Content="Выбрать" Click="Button_Click" />
+                                <Button Content="Отзывы" Click="BtnReviews_Click" Tag="{Binding id}"/>
                             </StackPanel>
                         </Border>
                     </DataTemplate>

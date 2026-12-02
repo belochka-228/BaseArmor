@@ -18,6 +18,7 @@ namespace BaseArmor
         public Users()
         {
             this.Booking = new HashSet<Booking>();
+            this.Reviews = new HashSet<Reviews>();
             this.Waitlist = new HashSet<Waitlist>();
         }
     
@@ -33,6 +34,8 @@ namespace BaseArmor
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booking> Booking { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Reviews> Reviews { get; set; }
         public virtual Roles Roles { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Waitlist> Waitlist { get; set; }

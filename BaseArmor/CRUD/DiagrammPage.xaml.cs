@@ -77,47 +77,50 @@ namespace BaseArmor.CRUD
         {
             try
             {
-                var allUsers = Core.Context.Users.ToList().OrderBy(u => u.login).ToList();
-
-                var application = new Excel.Application();
-                application.SheetsInNewWorkbook = allUsers.Count;
-                Excel.Workbook workbook = application.Workbooks.Add(Type.Missing);
-
-                for (int i = 0; i < allUsers.Count; i++)
+                if (!(CmbUser.SelectedItem is Users currentUser))
                 {
-                    var currentUser = allUsers[i];
-                    int startRowIndex = 1;
-                    Excel.Worksheet worksheet = application.Worksheets.Item[i + 1];
-                    worksheet.Name = currentUser.login.Length > 31 ? currentUser.login.Substring(0, 31) : currentUser.login;
-
-                    worksheet.Cells[1][startRowIndex] = "Ресторан";
-                    worksheet.Cells[2][startRowIndex] = "Количество броней";
-
-                    Excel.Range columnHeaderRange = worksheet.Range[ worksheet.Cells[1][startRowIndex], worksheet.Cells[2][startRowIndex]];
-                    columnHeaderRange.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
-                    columnHeaderRange.Font.Bold = true;
-                    startRowIndex++;
-
-                    var bookingsByRestaurant = Core.Context.Booking.Where(b => b.user_id == currentUser.id).ToList()
-                        .GroupBy(b => b.DiningTable.Halls.Restaurants.name).Select(g => new { Restaurant = g.Key, Count = g.Count() }).ToList();
-
-                    foreach (var item in bookingsByRestaurant)
-                    {
-                        worksheet.Cells[1][startRowIndex] = item.Restaurant;
-                        worksheet.Cells[2][startRowIndex] = item.Count;
-                        startRowIndex++;
-                    }
-                    worksheet.Columns.AutoFit();
+                    MessageBox.Show("Выберите пользователя для выгрузки.");
+                    return;
                 }
 
+                var application = new Excel.Application();
+                application.SheetsInNewWorkbook = 1;
+                Excel.Workbook workbook = application.Workbooks.Add(Type.Missing);
+                Excel.Worksheet worksheet = application.Worksheets.Item[1];
+                worksheet.Name = currentUser.login.Length > 31
+                    ? currentUser.login.Substring(0, 31)
+                    : currentUser.login;
+
+                worksheet.Cells[1][1] = "Ресторан";
+                worksheet.Cells[2][1] = "Количество броней";
+                Excel.Range header = worksheet.Range[worksheet.Cells[1][1], worksheet.Cells[2][1]];
+                header.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+                header.Font.Bold = true;
+
+                var bookingsByRestaurant = Core.Context.Booking
+                    .Where(b => b.user_id == currentUser.id).ToList()
+                    .GroupBy(b => b.DiningTable.Halls.Restaurants.name)
+                    .Select(g => new { Restaurant = g.Key, Count = g.Count() })
+                    .ToList();
+
+                int row = 2;
+                foreach (var item in bookingsByRestaurant)
+                {
+                    worksheet.Cells[1][row] = item.Restaurant;
+                    worksheet.Cells[2][row] = item.Count;
+                    row++;
+                }
+                worksheet.Columns.AutoFit();
+
                 application.Visible = true;
-                MessageBox.Show("Экспорт в Excel завершён!");
+                MessageBox.Show($"Экспорт по пользователю {currentUser.login} завершён!");
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Ошибка экспорта в Excel: {ex.Message}");
             }
         }
+        
         private void BtnWord_Click(object sender, RoutedEventArgs e)
         {
             try

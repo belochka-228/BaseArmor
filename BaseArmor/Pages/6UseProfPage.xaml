@@ -7,9 +7,6 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="_6UseProfPage">
-    <Page.Resources>
-        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
-    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,21 +14,21 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,5,0,5">
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="5">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <StackPanel Margin="30,0">
+                <StackPanel Margin="20,0">
                     <TextBlock Text="ФИО:" FontWeight="Bold"/>
                     <TextBlock x:Name="txtFIO"/>
                 </StackPanel>
-                <StackPanel Margin="30,0">
+                <StackPanel Margin="20,0">
                     <TextBlock Text="Телефон:" FontWeight="Bold"/>
                     <TextBlock x:Name="txtPhone"/>
                 </StackPanel>
-                <StackPanel Margin="30,0">
+                <StackPanel Margin="20,0">
                     <TextBlock Text="Логин:" FontWeight="Bold"/>
                     <TextBlock x:Name="txtLogin"/>
                 </StackPanel>
-                <StackPanel Margin="30,0">
+                <StackPanel Margin="20,0">
                     <TextBlock Text="Роль:" FontWeight="Bold"/>
                     <TextBlock x:Name="txtRole"/>
                 </StackPanel>
@@ -43,96 +40,104 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Vertical">
-                <TextBlock Text="Мои брони" Style="{StaticResource HeaderText}" FontSize="25"/>
-                <ScrollViewer>
-                    <ItemsControl x:Name="LstMyBroni" Cursor="">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Style="{StaticResource CardBorder}" Margin="5" BorderThickness="1">
-                                    <Grid >
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Left">
-                                            <TextBlock Text="{Binding DiningTable.Halls.Restaurants.name, StringFormat=Ресторан: {0}}"/>
-                                            <TextBlock Text="{Binding DiningTable.Halls.name, StringFormat=Зал: {0}}"/>
-                                            <TextBlock Text="{Binding DiningTable.id, StringFormat=Столик: {0}}"/>
-                                            <TextBlock Text="{Binding start_datetime, StringFormat=Дата брони: {0}}"/>
-                                            <TextBlock Text="{Binding quest_count, StringFormat=Количество гостей: {0}}"/>
-                                            <TextBlock Text="{Binding Status.name, StringFormat=Статус: {0}}"/>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right">
-                                            <Button Content="Отменить" Click="BtnOtmenaBroni_Click" Height="20"/>
-                                        </StackPanel>
 
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Vertical">
-                <TextBlock Text="Мои ожидания" Style="{StaticResource HeaderText}" FontSize="25"/>
-                <ScrollViewer>
-                    <ItemsControl x:Name="LstMyExpectations">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border Style="{StaticResource CardBorder}" Margin="5" BorderThickness="1" HorizontalAlignment="Stretch">
-                                    <Grid HorizontalAlignment="Stretch">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="400"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Left">
-                                            <TextBlock Text="{Binding Restaurants.name, StringFormat=Ресторан: {0}}"/>
-                                            <TextBlock Text="{Binding Halls.name, StringFormat=Зал: {0}}"/>
-                                            <TextBlock Text="{Binding desired_datetime, StringFormat=Желаемая дата: {0}}"/>
-                                            <TextBlock Text="{Binding quest_count, StringFormat=Количество гостей: {0}}"/>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right">
-                                            <TextBlock x:Name="lblStatus" FontWeight="Bold">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Text" Value="Еще нет свободных столиков("/>
-                                                        <Setter Property="Foreground" Value="Red"/>
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding CanBook}" Value="True">
-                                                                <Setter Property="Text" Value="Свободный столик появился!))"/>
-                                                                <Setter Property="Foreground" Value="Green"/>
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                            <StackPanel Orientation="Horizontal">
-                                                <Button x:Name="btnBook" Width="200" Content="Забронировать" Click="BookFromWaitlist_Click">
-                                                    <Button.Style>
-                                                        <Style TargetType="Button">
-                                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                                            <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding CanBook}" Value="True">
-                                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                                </DataTrigger>
-                                                            </Style.Triggers>
-                                                        </Style>
-                                                    </Button.Style>
-                                                </Button>
-                                                <Button Content="🗑️" Click="RemoveWaitlist_Click" HorizontalAlignment="Right"/>
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </ScrollViewer>
-            </StackPanel>
+            <Grid Grid.Column="0" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Мои брони" Style="{DynamicResource HeaderText}" FontSize="22"/>
+                <ListBox Grid.Row="1" x:Name="LstMyBroni" BorderThickness="0" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBorder}" Margin="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding DiningTable.Halls.Restaurants.name, StringFormat=Ресторан: {0}}"/>
+                                        <TextBlock Text="{Binding DiningTable.Halls.name, StringFormat=Зал: {0}}"/>
+                                        <TextBlock Text="{Binding start_datatime, StringFormat=Дата: {0:dd.MM.yyyy HH:mm}}"/>
+                                        <TextBlock Text="{Binding guests_count, StringFormat=Гостей: {0}}"/>
+                                        <TextBlock Text="{Binding Status.name, StringFormat=Статус: {0}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Отменить" VerticalAlignment="Center" Click="BtnOtmenaBroni_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding status_id}" Value="3">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding status_id}" Value="4">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+            
+            <Grid Grid.Column="1" Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Мои ожидания" Style="{DynamicResource HeaderText}" FontSize="22"/>
+                <ListBox Grid.Row="1" x:Name="LstMyExpectations" BorderThickness="0" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource CardBorder}" Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Restaurants.name, StringFormat=Ресторан: {0}}"/>
+                                    <TextBlock Text="{Binding desired_datetime, StringFormat=Дата: {0:dd.MM.yyyy HH:mm}}"/>
+                                    <TextBlock Text="{Binding guests_count, StringFormat=Гостей: {0}}"/>
+
+                                    <TextBlock FontWeight="Bold" Margin="0,5,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="Ждем столик..."/>
+                                                <Setter Property="Foreground" Value="Red"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding CanBook}" Value="True">
+                                                        <Setter Property="Text" Value="Столик свободен!"/>
+                                                        <Setter Property="Foreground" Value="Green"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                        <Button Content="Забронировать" Click="BookFromWaitlist_Click" Margin="0,0,10,0">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding CanBook}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        <Button Content="Удалить" Click="RemoveWaitlist_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
         </Grid>
-        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
-            <Button Content="Новая бронь" Width="120" Click="BtnRest_Click" />
-        </StackPanel>
+
+        <Button Grid.Row="2" Content="Новая бронь" Width="150" Margin="10" Click="BtnRest_Click" HorizontalAlignment="Center"/>
     </Grid>
 </Page>

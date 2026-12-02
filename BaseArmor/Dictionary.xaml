@@ -26,7 +26,7 @@
 
     <Style x:Key="DarkText" TargetType="TextBlock" 
            BasedOn="{StaticResource {x:Type TextBlock}}">
-        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource SecondaryBrush}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="IsHitTestVisible" Value="False"/>
         <Setter Property="FontSize" Value="14"/>
@@ -166,5 +166,11 @@
         <Setter Property="RowBackground" Value="{DynamicResource BackgroundBrush}"/>
         <Setter Property="AlternatingRowBackground" Value="{DynamicResource SurfaceBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+    </Style>
+    <Style TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+    </Style>
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
 </ResourceDictionary>

@@ -20,9 +20,17 @@
             <TextBox x:Name="txtSource" Width="200" TextChanged="txtSource_TextChanged"/>
 
             <TextBlock Text="Депозит: " Margin="10" VerticalAlignment="Center" Style="{StaticResource DarkText}"/>
-            <RadioButton x:Name="rbAll" Content="Все" IsChecked="True" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center"/>
-            <RadioButton x:Name="rbWithDeposit" Content="С депозитом" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center"/>
-            <RadioButton x:Name="rbWithoutDeposit" Content="Без депозита" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center"/>
+            <RadioButton x:Name="rbAll" IsChecked="True" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center">
+                <TextBlock Text="Все" Foreground="{DynamicResource SecondaryBrush}"/>
+            </RadioButton>
+
+            <RadioButton x:Name="rbWithDeposit" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center">
+                <TextBlock Text="С депозитом" Foreground="{DynamicResource SecondaryBrush}"/>
+            </RadioButton>
+
+            <RadioButton x:Name="rbWithoutDeposit" GroupName="Deposit" Margin="5,0,0,0" Checked="rb_Checked" VerticalAlignment="Center">
+                <TextBlock Text="Без депозита" Foreground="{DynamicResource SecondaryBrush}"/>
+            </RadioButton>
         </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">

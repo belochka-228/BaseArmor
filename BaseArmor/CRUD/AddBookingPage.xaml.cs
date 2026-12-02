@@ -39,6 +39,8 @@ namespace BaseArmor.CRUD
             if (_isEdit)
             {
                 txtDate.Text = _currentBooking.start_datatime.ToString("dd.MM.yyyy HH:mm");
+                txtEndTime.Text = _currentBooking.end_datatime.ToString("HH:mm");
+
                 if (_currentBooking.DiningTable != null && _currentBooking.DiningTable.Halls != null)
                 {
                     cmbRestaurant.SelectedValue = _currentBooking.DiningTable.Halls.restaurant_id;
@@ -59,15 +61,14 @@ namespace BaseArmor.CRUD
 
             if (!DateTime.TryParse(txtDate.Text, out DateTime parsedDate))
             {
-                errors.AppendLine("Неверный формат даты. Используйте дд.мм.гггг чч:мм");
-            }
-            else
-            {
-                _currentBooking.start_datatime = parsedDate;
+                errors.AppendLine("Неверный формат даты начала. Используйте дд.мм.гггг чч:мм");
             }
 
-            if (_currentBooking.duration_minutes <= 0)
-                errors.AppendLine("Укажите длительность.");
+            if (!TimeSpan.TryParse(txtEndTime.Text, out TimeSpan endTime))
+            {
+                errors.AppendLine("Неверный формат времени окончания. Используйте чч:мм");
+            }
+
             if (_currentBooking.guests_count <= 0)
                 errors.AppendLine("Укажите количество гостей.");
 
@@ -81,8 +82,14 @@ namespace BaseArmor.CRUD
             int tableId = (int)cmbTable.SelectedValue;
             int statusId = (int)cmbStatus.SelectedValue;
 
-            DateTime start = _currentBooking.start_datatime;
-            DateTime end = start.AddMinutes(_currentBooking.duration_minutes);
+            DateTime start = parsedDate;
+            DateTime end = start.Date + endTime;
+
+            if (end <= start)
+            {
+                MessageBox.Show("Время окончания должно быть позже времени начала.", "Ошибка");
+                return;
+            }
 
             if (start < DateTime.Now)
             {
@@ -100,18 +107,26 @@ namespace BaseArmor.CRUD
                 }
             }
 
-            var allBookings = Core.Context.Booking.Where(b => b.status_id != 3 && b.status_id != 4).Where(b => b.id != _currentBooking.id).ToList();
+            var allBookings = Core.Context.Booking
+                .Where(b => b.status_id != 3 && b.status_id != 4)
+                .Where(b => b.id != _currentBooking.id)
+                .ToList();
 
-            var busyTableIds = allBookings.Where(b => b.start_datatime <= end
-                         && b.start_datatime.AddMinutes(b.duration_minutes) >= start).Select(b => b.table_id).ToList();
+            var busyTableIds = allBookings
+                .Where(b => b.start_datatime < end && b.end_datatime > start)
+                .Select(b => b.table_id)
+                .ToList();
+
             if (busyTableIds.Contains(tableId))
             {
                 MessageBox.Show("Этот стол уже занят на выбранное время.", "Ошибка");
                 return;
             }
 
-            var userOverlap = allBookings.Where(b => b.user_id == userId).Any(b => b.start_datatime <= end
-                       && b.start_datatime.AddMinutes(b.duration_minutes) >= start);
+            var userOverlap = allBookings
+                .Where(b => b.user_id == userId)
+                .Any(b => b.start_datatime < end && b.end_datatime > start);
+
             if (userOverlap)
             {
                 MessageBox.Show("У пользователя уже есть бронь на это время.", "Ошибка");
@@ -123,6 +138,8 @@ namespace BaseArmor.CRUD
                 _currentBooking.user_id = userId;
                 _currentBooking.table_id = tableId;
                 _currentBooking.status_id = statusId;
+                _currentBooking.start_datatime = start;
+                _currentBooking.end_datatime = end;
 
                 if (!_isEdit)
                     Core.Context.Booking.Add(_currentBooking);
@@ -147,7 +164,10 @@ namespace BaseArmor.CRUD
             if (cmbRestaurant.SelectedValue == null) return;
             int restaurantId = (int)cmbRestaurant.SelectedValue;
 
-            var tables = Core.Context.DiningTable.Where(t => t.is_active == true).Where(t => t.Halls.restaurant_id == restaurantId).ToList();
+            var tables = Core.Context.DiningTable
+                .Where(t => t.is_active == true)
+                .Where(t => t.Halls.restaurant_id == restaurantId)
+                .ToList();
 
             cmbTable.ItemsSource = tables;
             if (_isEdit && _currentBooking.table_id > 0)

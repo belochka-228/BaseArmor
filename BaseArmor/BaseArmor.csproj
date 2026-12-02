@@ -149,10 +149,16 @@
     <Compile Include="Pages\8ChangePassPage.xaml.cs">
       <DependentUpon>8ChangePassPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\ReviewsWindow.xaml.cs">
+      <DependentUpon>ReviewsWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\_9DepozitPay.xaml.cs">
       <DependentUpon>_9DepozitPay.xaml</DependentUpon>
     </Compile>
     <Compile Include="Restaurants.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reviews.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Roles.cs">
@@ -162,6 +168,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="StatusPay.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="TypeTable.cs">
@@ -252,6 +261,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Pages\8ChangePassPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ReviewsWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

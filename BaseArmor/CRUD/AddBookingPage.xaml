@@ -22,10 +22,10 @@
                     <ComboBox x:Name="cmbTable" SelectedValuePath="id" SelectedValue="{Binding table_id}"/>
 
                     <TextBlock Text="Дата и время (например, 25.12.2026 18:00)"/>
-                        <TextBox x:Name="txtDate"/>
+                    <TextBox x:Name="txtDate"/>
 
-                        <TextBlock Text="Длительность (мин.)"/>
-                    <TextBox x:Name="txtDuration" Text="{Binding duration_minutes}"/>
+                    <TextBlock Text="Время окончания"/>
+                    <TextBox x:Name="txtEndTime" Text="18:00"/>
 
                     <TextBlock Text="Количество гостей"/>
                     <TextBox x:Name="txtGuests" Text="{Binding guests_count}"/>

@@ -53,10 +53,10 @@
                     <TextBlock x:Name="txtTimeHint" Text="Например: 18:00" Style="{StaticResource PlaceholderText}" MouseLeftButtonUp="txtTimeHint_MouseLeftButtonUp"/>
                 </Grid>
 
-                <TextBlock Text="Длительность (мин.) *"/>
+                <TextBlock Text="Время окончания (чч:мм) *"/>
                 <Grid>
-                    <TextBox x:Name="txtDuration" TextChanged="txtDuration_TextChanged"/>
-                    <TextBlock x:Name="txtDurationHint" Text="Например: 120" Style="{StaticResource PlaceholderText}" MouseLeftButtonUp="txtDurationHint_MouseLeftButtonUp"/>
+                    <TextBox x:Name="txtEndTime" TextChanged="txtEndTime_TextChanged"/>
+                    <TextBlock x:Name="txtEndTimeHint" Text="Например: 21:00" Style="{StaticResource PlaceholderText}" MouseLeftButtonUp="txtEndTimeHint_MouseLeftButtonUp"/>
                 </Grid>
 
                 <TextBlock Text="Количество гостей *"/>

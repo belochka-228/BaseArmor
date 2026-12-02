@@ -18,12 +18,12 @@ namespace BaseArmor
         public int user_id { get; set; }
         public int table_id { get; set; }
         public System.DateTime start_datatime { get; set; }
-        public int duration_minutes { get; set; }
         public int guests_count { get; set; }
         public int status_id { get; set; }
         public string comment { get; set; }
         public string cancellation_reason { get; set; }
         public Nullable<System.DateTime> cancellation_date { get; set; }
+        public System.DateTime end_datatime { get; set; }
     
         public virtual DiningTable DiningTable { get; set; }
         public virtual Users Users { get; set; }

@@ -45,7 +45,8 @@ namespace BaseArmor.Pages
                 case 2:
                     restoran = restoran.OrderByDescending(r => r.average_check); 
                     break;
-            }
+            }   
+            Core.RecalculateAllRatings();
             ListRestorans.ItemsSource = restoran.ToList();
         }
         private void txtSource_TextChanged(object sender, TextChangedEventArgs e)
@@ -65,6 +66,18 @@ namespace BaseArmor.Pages
 
             UserData.SelectedRestaurant = rest;
             NavigationService.Navigate(new _4HallPage());
+        }
+
+        private void BtnReviews_Click(object sender, RoutedEventArgs e)
+        {
+            if (!(sender is Button btn) || !(btn.Tag is int restaurantId)) return;
+
+            var win = new ReviewsWindow(restaurantId) { Owner = Window.GetWindow(this) };
+            win.ShowDialog();
+
+            Core.RecalculateAllRatings();
+            ListRestorans.ItemsSource = null;
+            ListRestorans.ItemsSource = Core.Context.Restaurants.ToList();
         }
     }
 }

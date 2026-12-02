@@ -22,11 +22,13 @@ namespace BaseArmor.Pages
     public partial class _5BookingPage : Page
     {
         private DiningTable svobodstol = null;
+
         public _5BookingPage()
         {
             InitializeComponent();
             Loaded += Page_Loaded;
         }
+
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (UserData.CurrentUser == null)
@@ -45,6 +47,7 @@ namespace BaseArmor.Pages
 
             LoadInfo();
         }
+
         private void LoadInfo()
         {
             var r = UserData.SelectedRestaurant;
@@ -67,6 +70,7 @@ namespace BaseArmor.Pages
             string fileNameHall = System.IO.Path.GetFileName(h.photo_url);
             imgHall.Source = new BitmapImage(new Uri($"pack://application:,,,/Images/{fileNameHall}"));
         }
+
         private void txtTime_TextChanged(object sender, TextChangedEventArgs e)
         {
             txtTimeHint.Visibility = string.IsNullOrEmpty(txtTime.Text) ? Visibility.Visible : Visibility.Collapsed;
@@ -77,14 +81,15 @@ namespace BaseArmor.Pages
             txtTime.Focus();
         }
 
-        private void txtDuration_TextChanged(object sender, TextChangedEventArgs e)
+        private void txtEndTime_TextChanged(object sender, TextChangedEventArgs e)
         {
-            txtDurationHint.Visibility = string.IsNullOrEmpty(txtDuration.Text) ? Visibility.Visible : Visibility.Collapsed;
+            txtEndTimeHint.Visibility = string.IsNullOrEmpty(txtEndTime.Text)
+                ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private void txtDurationHint_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private void txtEndTimeHint_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            txtDuration.Focus();
+            txtEndTime.Focus();
         }
 
         private void txtGuests_TextChanged(object sender, TextChangedEventArgs e)
@@ -99,19 +104,29 @@ namespace BaseArmor.Pages
 
         private void Book_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtTime.Text) || dpDate.SelectedDate == null || string.IsNullOrWhiteSpace(txtDuration.Text) || string.IsNullOrWhiteSpace(txtGuests.Text))
+            if (string.IsNullOrWhiteSpace(txtTime.Text) || dpDate.SelectedDate == null
+                || string.IsNullOrWhiteSpace(txtEndTime.Text) || string.IsNullOrWhiteSpace(txtGuests.Text))
             {
                 MessageBox.Show("Заполните все поля!");
                 return;
             }
 
-            if (!TimeSpan.TryParse(txtTime.Text, out TimeSpan time) || !int.TryParse(txtDuration.Text, out int duration) || !int.TryParse(txtGuests.Text, out int guest))
+            if (!TimeSpan.TryParse(txtTime.Text, out TimeSpan startTime)
+                || !TimeSpan.TryParse(txtEndTime.Text, out TimeSpan endTime)
+                || !int.TryParse(txtGuests.Text, out int guest))
             {
-                MessageBox.Show("Проверьте заполнение полей.");
+                MessageBox.Show("Проверьте заполнение полей. Время в формате ЧЧ:ММ");
                 return;
             }
 
-            DateTime startDateTime = dpDate.SelectedDate.Value.Date + time;
+            DateTime startDateTime = dpDate.SelectedDate.Value.Date + startTime;
+            DateTime endDateTime = dpDate.SelectedDate.Value.Date + endTime;
+
+            if (endDateTime <= startDateTime)
+            {
+                MessageBox.Show("Время окончания должно быть позже времени начала.");
+                return;
+            }
 
             if (svobodstol != null)
             {
@@ -120,7 +135,7 @@ namespace BaseArmor.Pages
                     user_id = UserData.CurrentUser.id,
                     table_id = svobodstol.id,
                     start_datatime = startDateTime,
-                    duration_minutes = duration,
+                    end_datatime = endDateTime,
                     guests_count = guest,
                     status_id = 1,
                     comment = txtComment.Text
@@ -153,6 +168,7 @@ namespace BaseArmor.Pages
                 }
                 return;
             }
+
             var existingWaitlist = Core.Context.Waitlist.FirstOrDefault(w => w.user_id == UserData.CurrentUser.id
                           && w.restaurant_id == UserData.SelectedRestaurant.id && w.desired_datetime == startDateTime);
 
@@ -179,19 +195,20 @@ namespace BaseArmor.Pages
 
         private void BtnPoiskStolikov_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtTime.Text) || dpDate.SelectedDate == null || string.IsNullOrWhiteSpace(txtDuration.Text) || string.IsNullOrWhiteSpace(txtGuests.Text))
+            if (string.IsNullOrWhiteSpace(txtTime.Text) || dpDate.SelectedDate == null
+                || string.IsNullOrWhiteSpace(txtEndTime.Text) || string.IsNullOrWhiteSpace(txtGuests.Text))
             {
-                MessageBox.Show("Заполните дату, время, длительность и количество гостей!");
+                MessageBox.Show("Заполните дату, время начала, время окончания и количество гостей!");
                 return;
             }
-            if (!TimeSpan.TryParse(txtTime.Text, out TimeSpan time))
+            if (!TimeSpan.TryParse(txtTime.Text, out TimeSpan startTime))
             {
-                MessageBox.Show("Неверный формат времени, пример 18:00");
+                MessageBox.Show("Неверный формат времени начала, пример 18:00");
                 return;
             }
-            if (!int.TryParse(txtDuration.Text, out int duration) || duration <= 0)
+            if (!TimeSpan.TryParse(txtEndTime.Text, out TimeSpan endTime))
             {
-                MessageBox.Show("Неверно введена продолжительность брони!");
+                MessageBox.Show("Неверный формат времени окончания, пример 21:00");
                 return;
             }
             if (!int.TryParse(txtGuests.Text, out int guest) || guest <= 0)
@@ -204,17 +221,28 @@ namespace BaseArmor.Pages
                 MessageBox.Show($"Зал вмещает не более {UserData.SelectedHall.capacity} человек!");
                 return;
             }
-            DateTime startDateTime = dpDate.SelectedDate.Value.Date + time;
-            DateTime endDateTime = startDateTime.AddMinutes(duration);
 
+            DateTime startDateTime = dpDate.SelectedDate.Value.Date + startTime;
+            DateTime endDateTime = dpDate.SelectedDate.Value.Date + endTime;
+
+            if (endDateTime <= startDateTime)
+            {
+                MessageBox.Show("Время окончания должно быть позже времени начала.");
+                return;
+            }
             if (startDateTime < DateTime.Now)
             {
                 MessageBox.Show("Нельзя забронировать в прошлом!");
                 return;
             }
 
-            var userBookings = Core.Context.Booking.Where(b => b.user_id == UserData.CurrentUser.id).Where(b => b.status_id == 1 || b.status_id == 2).ToList();
-            var overlap = userBookings.Any(b => b.start_datatime < endDateTime && b.start_datatime.AddMinutes(b.duration_minutes) > startDateTime);
+            var userBookings = Core.Context.Booking
+                .Where(b => b.user_id == UserData.CurrentUser.id)
+                .Where(b => b.status_id == 1 || b.status_id == 2)
+                .ToList();
+
+            var overlap = userBookings.Any(b => b.start_datatime < endDateTime
+                && b.end_datatime > startDateTime);
 
             if (overlap)
             {
@@ -222,13 +250,21 @@ namespace BaseArmor.Pages
                 return;
             }
 
-            var allBooking = Core.Context.Booking.Where(b => b.status_id == 1 || b.status_id == 2).ToList();
-            var busyTableIds = allBooking.Where(b => b.start_datatime <= endDateTime
-                         && b.start_datatime.AddMinutes(b.duration_minutes) >= startDateTime).Select(b => b.table_id).ToList();
+            var allBooking = Core.Context.Booking
+                .Where(b => b.status_id == 1 || b.status_id == 2)
+                .ToList();
 
-            var availableTables = Core.Context.DiningTable.Where(t => t.hall_id == UserData.SelectedHall.id)
-                .Where(t => !busyTableIds.Contains(t.id)).Where(t => t.TypeTable.count_sit == guest)
-                .Where(t => t.is_active == true).ToList();
+            var busyTableIds = allBooking
+                .Where(b => b.start_datatime < endDateTime && b.end_datatime > startDateTime)
+                .Select(b => b.table_id)
+                .ToList();
+
+            var availableTables = Core.Context.DiningTable
+                .Where(t => t.hall_id == UserData.SelectedHall.id)
+                .Where(t => !busyTableIds.Contains(t.id))
+                .Where(t => t.TypeTable.count_sit >= guest)
+                .Where(t => t.is_active == true)
+                .ToList();
 
             SvobodStol.Text = availableTables.Count.ToString();
 
