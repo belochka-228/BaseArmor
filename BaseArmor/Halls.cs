@@ -29,6 +29,7 @@ namespace BaseArmor
         public Nullable<int> capacity { get; set; }
         public bool is_active { get; set; }
         public string photo_url { get; set; }
+        public Nullable<decimal> deposit_amount { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DiningTable> DiningTable { get; set; }

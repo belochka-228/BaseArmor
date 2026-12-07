@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище ArmorBaseModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Хранилище ArmorBaseModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Booking">
           <Key>
             <PropertyRef Name="id" />
@@ -48,6 +48,7 @@
           <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="description" Type="nvarchar(max)" Nullable="false" />
           <Property Name="has_deposit" Type="bit" Nullable="false" />
+          <Property Name="deposit_amount" Type="decimal" Precision="10" Scale="2" />
           <Property Name="capacity" Type="int" />
           <Property Name="is_active" Type="bit" Nullable="false" />
           <Property Name="photo_url" Type="nvarchar" MaxLength="255" />
@@ -402,8 +403,7 @@
             <End Role="Waitlist" EntitySet="Waitlist" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="ArmorBaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -466,6 +466,7 @@
           <NavigationProperty Name="DiningTable" Relationship="Self.FK__DiningTab__hall___44FF419A" FromRole="Halls" ToRole="DiningTable" />
           <NavigationProperty Name="Restaurants" Relationship="Self.FK__Halls__restauran__440B1D61" FromRole="Halls" ToRole="Restaurants" />
           <NavigationProperty Name="Waitlist" Relationship="Self.FK_Waitlist_Halls" FromRole="Halls" ToRole="Waitlist" />
+          <Property Name="deposit_amount" Type="Decimal" Precision="10" Scale="2" />
         </EntityType>
         <EntityType Name="MethodPay">
           <Key>
@@ -880,6 +881,7 @@
           <EntitySetMapping Name="Halls">
             <EntityTypeMapping TypeName="ArmorBaseModel.Halls">
               <MappingFragment StoreEntitySet="Halls">
+                <ScalarProperty Name="deposit_amount" ColumnName="deposit_amount" />
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="restaurant_id" ColumnName="restaurant_id" />
                 <ScalarProperty Name="name" ColumnName="name" />

@@ -47,9 +47,9 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Row="0" Text="Мои брони" Style="{DynamicResource HeaderText}" FontSize="22"/>
-                <ListBox Grid.Row="1" x:Name="LstMyBroni" BorderThickness="0" Background="Transparent">
+                <ListBox x:Name="LstMyBroni" BorderThickness="0" Background="Transparent" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,41,0,0" Grid.RowSpan="2">
                     <ListBox.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate >
                             <Border Style="{StaticResource CardBorder}" Margin="5">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -84,7 +84,7 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </Grid>
-            
+
             <Grid Grid.Column="1" Margin="5">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -103,7 +103,7 @@
                                     <TextBlock FontWeight="Bold" Margin="0,5,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Text" Value="Ждем столик..."/>
+                                                <Setter Property="Text" Value="Свободных столиков пока нет..."/>
                                                 <Setter Property="Foreground" Value="Red"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding CanBook}" Value="True">

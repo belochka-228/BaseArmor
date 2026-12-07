@@ -45,7 +45,7 @@
                 <TextBlock Text="Параметры брони" Style="{StaticResource HeaderText}" FontSize="16"/>
 
                 <TextBlock Text="Дата *"/>
-                <DatePicker x:Name="dpDate"/>
+                <DatePicker x:Name="dpDate" SelectedDateChanged="dpDate_SelectedDateChanged"/>
 
                 <TextBlock Text="Время начала (чч:мм) *"/>
                 <Grid>
