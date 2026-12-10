@@ -52,6 +52,12 @@ namespace BaseArmor.Pages
                 MessageBox.Show("Все поля обязательны для заполнения.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
+            if (!firstName.All(c => char.IsLetter(c) || c == '-' || c == ' ') ||
+                !lastName.All(c => char.IsLetter(c) || c == '-' || c == ' '))
+            {
+                MessageBox.Show("Имя и фамилия должны содержать только буквы, пробелы или дефисы.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
             if (password != passwordConfirm)
             {
                 MessageBox.Show("Пароли не совпадают.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -70,6 +76,11 @@ namespace BaseArmor.Pages
             if(Core.Context.Users.Any(u => u.email == Email))
             {
                 MessageBox.Show("Пользователь с такой почтой уже существует.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (!number.All(c => char.IsDigit(c) || c == '+') || number.Length < 10)
+            {
+                MessageBox.Show("Номер телефона должен содержать только цифры (и знак +) и быть не короче 10 символов.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (Core.Context.Users.Any(u => u.phone == number))

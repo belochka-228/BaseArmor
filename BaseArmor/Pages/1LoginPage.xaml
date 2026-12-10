@@ -12,7 +12,6 @@
         <Border Style="{StaticResource CardBorder}" Width="380">
             <StackPanel Width="300">
                 <TextBlock Text="Бронирование столиков" Style="{StaticResource HeaderText}" />
-                <TextBlock Text="«Котики вперед»" Style="{StaticResource HeaderText}"/>
 
                 <TextBlock Text="Логин"/>
                 <Grid>
